@@ -3,6 +3,7 @@ package org.iosclone.keyboard.ui
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodSubtype
 import androidx.test.core.app.ApplicationProvider
 import org.iosclone.keyboard.dictionary.DictionaryEngine
 import org.iosclone.keyboard.dictionary.UserDictionaryBackupHelper
@@ -53,8 +54,10 @@ class PortugueseLearningTest {
         prefs.keysBelowKeyboard = false
         prefs.showGlobeInRow = false
         prefs.showMicKey = false
-        h.service.onCurrentInputMethodSubtypeChanged(android.view.inputmethod.InputMethodSubtype.InputMethodSubtypeBuilder()
-            .setLanguageTag("pt-BR").setSubtypeMode("keyboard").build())
+        val subtype = InputMethodSubtype.InputMethodSubtypeBuilder()
+            .setLanguageTag("pt-BR").setSubtypeMode("keyboard").build()
+        h.service.javaClass.getDeclaredMethod("onCurrentInputMethodSubtypeChanged", InputMethodSubtype::class.java)
+            .apply { isAccessible = true }.invoke(h.service, subtype)
         capture("pt_br_compact")
         val layout = h.keyboard.layout!!
         assertEquals("pt", I18n.current)
