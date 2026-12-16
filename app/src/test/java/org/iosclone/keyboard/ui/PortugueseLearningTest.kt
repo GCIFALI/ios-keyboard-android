@@ -37,6 +37,8 @@ class PortugueseLearningTest {
 
     @Test @Config(qualifiers = "pt-rBR-w452dp-h986dp-xxhdpi")
     fun portugueseSubtypeAndOptionalCompactLanguageMenu() {
+        // The menu registry is process-wide and unordered across Robolectric tests.
+        IOSContextMenu.dismissAll()
         val prefs = KeyboardPreferences(ctx)
         prefs.appLanguage = "pt"
         prefs.enabledLanguages = listOf(LanguageLayout.QWERTY, pt)
